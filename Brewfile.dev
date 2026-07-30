@@ -1,0 +1,8 @@
+# Developer tools — infra, containers, native build tooling.
+brew "terraform"
+brew "minikube"
+brew "jesseduffield/lazygit/lazygit"
+brew "rust"
+brew "watchman"
+
+cask "docker"

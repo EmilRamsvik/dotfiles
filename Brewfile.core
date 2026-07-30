@@ -1,0 +1,15 @@
+# Core essentials — required for the dotfiles to work. Installed by default.
+tap "homebrew/bundle"
+
+brew "python"
+brew "uv" # python package manager
+brew "git"
+brew "zsh"
+brew "zsh-syntax-highlighting"
+brew "autojump"
+brew "thefuck"
+brew "jq"
+brew "gpg"
+brew "yqrashawn/goku/goku" # compiles Karabiner config at end of setup.sh
+
+cask "karabiner-elements"

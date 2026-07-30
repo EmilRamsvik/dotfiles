@@ -1,0 +1,2 @@
+# AI / local models.
+brew "ollama"

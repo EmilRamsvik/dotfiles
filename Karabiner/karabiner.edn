@@ -134,7 +134,7 @@
    {:des "qkey (apps)"
     :rules [; hold q + key = open app directly (no Keyboard Maestro dependency)
             :q-mode
-            [:k [:app "Helium"]]
+            [:k [:app "Google Chrome"]]
             [:j [:app "Cursor"]]
             [:l [:app "Ghostty"]]
             [:f [:app "Finder"]]
@@ -234,6 +234,19 @@
              ["command-q" 1]
              nil
              {:delayed {:invoked ["command-q" 0] :canceled ["command-q" 0]}}]]}
+   {:des "Double-tap q = switch to last app (cmd+tab)"
+    :rules [; second tap within the window (armed) -> cmd+tab, disarm
+            [:q
+             [:!Ctab ["q-switch" 0]]
+             ["q-switch" 1]]
+            ; first tap -> type q immediately (so typing 'queue' etc. never loses
+            ; the letter) and arm; delayed action disarms after the window.
+            ; Note: hold-q app launcher still wins (it's a higher-priority
+            ; simultaneous rule, so it never reaches here).
+            [:q
+             [:q ["q-switch" 1]]
+             nil
+             {:delayed {:invoked ["q-switch" 0] :canceled ["q-switch" 0]}}]]}
    ]
   }
 ;; :key | means key

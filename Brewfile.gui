@@ -1,0 +1,11 @@
+# GUI applications.
+cask "rectangle"
+cask "shottr"
+cask "slack"
+cask "Alfred"
+cask "google-chrome"
+cask "keyboard-maestro"
+cask "ghostty"
+cask "cursor"
+cask "obsidian"
+cask "keeper-password-manager"
