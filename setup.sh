@@ -107,6 +107,9 @@ clone_omz_plugin "zsh-users/zsh-syntax-highlighting"
 clone_omz_plugin "zsh-users/zsh-completions"
 clone_omz_plugin "Aloxaf/fzf-tab"
 
+echo "🍎 macOS defaults"
+"${DOTFILES_DIR}/scripts/macos-defaults.sh"
+
 echo "Creating a folder structure"
 "${DOTFILES_DIR}/create_folders.sh"
 

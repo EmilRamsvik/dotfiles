@@ -50,6 +50,7 @@ The setup script will:
   - `hammerspoon/` - Hammerspoon configuration (`~/.hammerspoon`)
   - Zed editor settings and keymaps
   - VS Code settings (`~/Library/Application Support/Code/User/settings.json`)
+- ✅ Apply macOS defaults via `scripts/macos-defaults.sh` (hold-to-repeat in VS Code, needed for Vim mode)
 - ✅ Create project folder structure in `~/Documents`
 - ✅ Configure Karabiner-Elements using Goku (and start `goku` in watch mode via `brew services`, so edits to `karabiner.edn` apply on save)
 
@@ -74,6 +75,7 @@ After installation, the following directories will be created:
 - **`hammerspoon/`** - Hammerspoon (Lua) automation config
 - **`keyboard-maestro/`** - Exported Keyboard Maestro macros (see `scripts/export-km-macros.sh`)
 - **`scripts/`** - Helper scripts and plain-text AppleScript sources
+- **`scripts/macos-defaults.sh`** - macOS `defaults write` settings (safe to re-run)
 - **`zed/`** - Zed editor configuration
 - **`vscode/settings.json`** - VS Code settings (symlinked into VS Code's user directory)
 
@@ -182,6 +184,22 @@ Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlay
 - If it's missing, open VS Code and run **Shell Command: Install 'code' command
   in PATH** from the Command Palette (⇧⌘P)
 - Restart your terminal afterwards
+
+### Holding `j`/`k` in Vim mode doesn't scroll
+
+**Issue**: Holding a key in VS Code's Vim mode moves the cursor once and stops
+
+**Cause**: macOS treats press-and-hold as "show the accent picker" rather than
+"repeat the key", so VS Code never receives the repeats.
+
+**Solution**:
+```bash
+./scripts/macos-defaults.sh   # or: defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
+```
+Then **quit VS Code completely (⌘Q)** and reopen — a window reload is not enough.
+
+Repeat speed itself is a separate, system-wide setting under System Settings →
+Keyboard ("Key repeat rate" and "Delay until repeat").
 
 ### VS Code settings not applied
 
