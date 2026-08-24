@@ -52,6 +52,6 @@ cask "ghostty"
 cask "font-jetbrains-mono-nerd-font"  # Nerd Font for prompt/eza icons
 
 
-cask "cursor"
+cask "visual-studio-code"
 cask "obsidian"
 cask "keeper-password-manager"

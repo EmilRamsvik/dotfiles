@@ -112,7 +112,8 @@ alias cc="claude"
 
 # Quick reload of shell configuration
 alias reload="source ~/.zshrc"
-alias zshrc="$EDITOR ~/.zshrc"
+# Not $EDITOR: that carries --wait (for git), which would block the terminal.
+alias zshrc="code ~/.zshrc"
 
 # Disk usage
 alias du="du -h"

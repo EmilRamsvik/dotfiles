@@ -25,7 +25,6 @@
                  :spotify ["com.spotify.client"]
                  :chrome ["com.google.Chrome"]
                  :vscode ["com.microsoft.VSCode"]
-                 :cursor ["com.cursor.app"]
                  }
 
   :main
@@ -135,7 +134,7 @@
     :rules [; hold q + key = open app directly (no Keyboard Maestro dependency)
             :q-mode
             [:k [:app "Helium"]]
-            [:j [:app "Cursor"]]
+            [:j [:app "Visual Studio Code"]]
             [:l [:app "Ghostty"]]
             [:f [:app "Finder"]]
             [:s [:app "Spotify"]]
@@ -217,11 +216,10 @@
             [:right_command :!Cl :spotify]
             [:right_command :!Cl :chrome]
             [:right_command :!Cp :vscode]
-            [:right_command :!Cp :cursor]
             ]}
    {:des "hyper key"
     :rules [; hold right command = hyper (⌘⌃⌥⇧), tap = right command.
-            ; The app-specific rules above win in Spotify/Chrome/VSCode/Cursor.
+            ; The app-specific rules above win in Spotify/Chrome/VS Code.
             ; Hyper is a conflict-free hotkey namespace for Hammerspoon and
             ; Keyboard Maestro bindings (see hammerspoon/init.lua).
             [:right_command :!QWEright_shift nil {:alone :right_command}]
