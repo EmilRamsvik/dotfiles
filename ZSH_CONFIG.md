@@ -105,7 +105,7 @@ Organized categories of aliases:
 
 #### Editors
 - `v [path]` - Open VS Code
-- `c [path]` - Open Cursor
+- `c [path]` - Open VS Code (kept from the old Cursor binding)
 
 ### `environment.zsh` (Environment Variables)
 
@@ -274,9 +274,12 @@ export MY_PRIVATE_TOKEN="secret"
 Edit `~/dotfiles/zsh/environment.zsh`:
 
 ```bash
-export EDITOR="vim"  # or "code", "nano", etc.
+export EDITOR="vim"  # or "code --wait", "nano", etc.
 export VISUAL="vim"
 ```
+
+The default is `code --wait`. The `--wait` matters: without it `code` exits
+immediately and git commits with an empty message.
 
 ## Troubleshooting
 

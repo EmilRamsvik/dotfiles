@@ -50,17 +50,19 @@ create_symlink() {
 
     if [[ -e $target && $replace == "false" ]]; then
         echo "Warning: $target already exists."
-        read -q "response?Do you want to replace it (y/n)? "
+        local response=""
+        # `|| true` so a "no" answer doesn't trip `set -e` and abort the script
+        read -q "response?Do you want to replace it (y/n)? " || true
         echo
         if [[ $response =~ ^[Yy]$ ]]; then
-            ln -sf $source $target
+            ln -sf "$source" "$target"
             echo "Replaced $target with $source"
         else
-            echo "Aborted!"
+            echo "Kept existing $target"
         fi
     else
-        rm -f $target
-        ln -s $source $target
+        rm -f "$target"
+        ln -s "$source" "$target"
         echo "Linked $target to $source"
     fi
 
@@ -76,6 +78,10 @@ create_symlink $GITCONFIG_SOURCE $GITCONFIG_TARGET "false"
 echo "🚀 Zed configuration"
 create_symlink "${DOTFILES_DIR}/zed/settings.json" "${HOME}/.config/zed/settings.json" "true"
 create_symlink "${DOTFILES_DIR}/zed/keymap.json" "${HOME}/.config/zed/keymap.json" "true"
+echo "🆚 VS Code"
+# Prompted, not forced: VS Code may already hold settings worth keeping.
+create_symlink "${DOTFILES_DIR}/vscode/settings.json" \
+  "${HOME}/Library/Application Support/Code/User/settings.json" "false"
 echo "🔨 Hammerspoon"
 create_symlink "${DOTFILES_DIR}/hammerspoon" "${HOME}/.hammerspoon" "true"
 echo "👻 Ghostty"

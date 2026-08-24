@@ -63,8 +63,12 @@ export UV_PYTHON_PREFERENCE="managed"
 # Editor Configuration
 # ------------------------------------------------------------------------------
 
-export EDITOR="cursor"
-export VISUAL="cursor"
+# `--wait` is required: without it `code` returns immediately and git would
+# get an empty commit message. Needs the `code` CLI on PATH (the
+# visual-studio-code cask installs it; otherwise run VS Code's
+# "Shell Command: Install 'code' command in PATH").
+export EDITOR="code --wait"
+export VISUAL="code --wait"
 
 # ------------------------------------------------------------------------------
 # Application Configuration

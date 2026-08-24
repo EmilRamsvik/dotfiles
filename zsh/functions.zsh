@@ -137,26 +137,17 @@ extract() {
 # ------------------------------------------------------------------------------
 
 # Open VS Code in current directory or specified path
-# Usage: v [path]
+# Usage: v [path...]
 execute_vscode() {
   if [ "$#" -eq 0 ]; then
     code .
   else
-    code "$1"
+    code "$@"
   fi
 }
 alias v="execute_vscode"
-
-# Open Cursor in current directory or specified path
-# Usage: c [path]
-execute_cursor() {
-  if [ "$#" -eq 0 ]; then
-    cursor .
-  else
-    cursor "$1"
-  fi
-}
-alias c="execute_cursor"
+# `c` used to open Cursor; kept pointing at VS Code so the muscle memory works.
+alias c="execute_vscode"
 
 # ------------------------------------------------------------------------------
 # Git Helper Functions

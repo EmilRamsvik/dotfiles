@@ -49,6 +49,7 @@ The setup script will:
   - `karabiner.edn` - Karabiner-Elements keyboard mappings
   - `hammerspoon/` - Hammerspoon configuration (`~/.hammerspoon`)
   - Zed editor settings and keymaps
+  - VS Code settings (`~/Library/Application Support/Code/User/settings.json`)
 - ✅ Create project folder structure in `~/Documents`
 - ✅ Configure Karabiner-Elements using Goku (and start `goku` in watch mode via `brew services`, so edits to `karabiner.edn` apply on save)
 
@@ -74,6 +75,7 @@ After installation, the following directories will be created:
 - **`keyboard-maestro/`** - Exported Keyboard Maestro macros (see `scripts/export-km-macros.sh`)
 - **`scripts/`** - Helper scripts and plain-text AppleScript sources
 - **`zed/`** - Zed editor configuration
+- **`vscode/settings.json`** - VS Code settings (symlinked into VS Code's user directory)
 
 ## Keyboard layers (Karabiner)
 
@@ -170,6 +172,27 @@ Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlay
 - Verify symbolic links: `ls -la ~/.config/zed/`
 - Restart Zed editor
 
+### `code` command not found
+
+**Issue**: `v`, `c`, or `git commit` fail with `command not found: code`
+
+**Solution**:
+- The `visual-studio-code` cask installs the `code` CLI on PATH; confirm with
+  `which code`
+- If it's missing, open VS Code and run **Shell Command: Install 'code' command
+  in PATH** from the Command Palette (⇧⌘P)
+- Restart your terminal afterwards
+
+### VS Code settings not applied
+
+**Issue**: Settings from `vscode/settings.json` don't show up
+
+**Solution**:
+- Verify the symlink: `ls -la "$HOME/Library/Application Support/Code/User/settings.json"`
+- `setup.sh` *prompts* before replacing existing VS Code settings — if you
+  answered "n", re-run it and answer "y" (back up your current settings first)
+- Restart VS Code
+
 ### Path issues after installation
 
 **Issue**: Commands like `brew` not found after installation
@@ -196,6 +219,7 @@ git pull origin main
 - Modify `Brewfile` to add/remove packages
 - Update `Karabiner/karabiner.edn` for custom keyboard mappings
 - Configure Zed settings in `zed/settings.json`
+- Configure VS Code settings in `vscode/settings.json`
 
 ## Uninstalling
 
@@ -206,6 +230,7 @@ rm ~/.zshrc
 rm ~/.gitconfig
 rm ~/.config/karabiner.edn
 rm -rf ~/.config/zed
+rm "$HOME/Library/Application Support/Code/User/settings.json"
 ```
 
 Note: This does not uninstall Homebrew or installed packages.
