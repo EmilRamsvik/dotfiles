@@ -16,7 +16,7 @@
            }
   :simlayers {
               :q-mode {:key :q} ; hold q + key = open apps
-              :w-mode {:key :w} ; hold w + key = window management (Rectangle)
+              :w-mode {:key :w} ; hold w + key = window management (Hammerspoon)
               :f-mode {:key :f} ; hold f + key = right-hand numpad
               :period-mode {:key :period} ; hold . + key = dev symbols (Norwegian layout)
               :x-mode {:key :x} ; hold x + key = system: volume, brightness, screenshots, lock
@@ -116,19 +116,19 @@
             [:p [:!S1 :!S0]] ; !=
             ]}
    {:des "wkey (windows)"
-    :rules [; hold w + key = Rectangle window management
+    :rules [; hold w + key = Hammerspoon window management
             :w-mode
-            [:m :!OTreturn_or_enter] ; maximize
-            [:h :!OTleft_arrow] ; left half
-            [:l :!OTright_arrow] ; right half
-            [:j :!OTdown_arrow] ; bottom half
-            [:k :!OTup_arrow] ; top half
-            [:u :!OTd] ; first third
-            [:i :!OTf] ; center third
-            [:o :!OTg] ; last third
-            [:y :!OTe] ; first two thirds
-            [:p :!OTt] ; last two thirds
-            [:c :!OTc] ; center window
+            [:m :!!m] ; maximize
+            [:h :!!h] ; move left by one half-screen slot
+            [:l :!!l] ; move right by one half-screen slot
+            [:j :!!j] ; bottom half
+            [:k :!!k] ; top half
+            [:u :!!u] ; first third
+            [:i :!!i] ; center third
+            [:o :!!o] ; last third
+            [:y :!!y] ; first two thirds
+            [:p :!!p] ; last two thirds
+            [:c :!!c] ; center window
             ]}
    {:des "qkey (apps)"
     :rules [; hold q + key = open app directly (no Keyboard Maestro dependency)

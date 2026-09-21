@@ -87,7 +87,7 @@ Defined in `Karabiner/karabiner.edn`, compiled with [Goku](https://github.com/yq
 |---|---|---|
 | Caps layer | hold Caps Lock (tap = Esc) | vim-style navigation, selection, editing; `0`/`e` = line start/end, `g`/`⇧g` = document top/bottom, `t`/`⇧t` = next/prev tab, `u`/`r` = undo/redo |
 | Tab layer | hold Tab (tap = Tab) | symbols (`h l j k n m` = `[ ] { } ( )`), code digraphs (`y u p` = `->` `=>` `!=`) and Keyboard Maestro macros |
-| `w`-layer | hold `w` + key | Rectangle window management (`h/l/j/k` halves, `m` maximize, `u/i/o` thirds, `y/p` two-thirds, `c` center) |
+| `w`-layer | hold `w` + key | Hammerspoon window management (`h/l` move one half-screen slot across displays, `j/k` bottom/top half, `m` maximize, `u/i/o` thirds, `y/p` two-thirds, `c` center) |
 | `q`-layer | hold `q` + key | app launcher via `open -a` |
 | `f`-layer | hold `f` + key | right-hand numpad (`u i o`/`j k l`/`m , .` = 7-9/4-6/1-3, `n` = 0, `h` = decimal comma) |
 | `.`-layer | hold `.` + key | dev symbols awkward on the Norwegian layout (`j k l` = `/ \ \|`, `u i` = `< >`, `h o p` = `! = ?`, `m` = `$`, `y n` = `` ` `` `~`) |
@@ -98,7 +98,7 @@ Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlay
 
 ## Automation under version control
 
-- **Hammerspoon**: config lives in `hammerspoon/init.lua`, symlinked to `~/.hammerspoon` — it's Lua code, so it's fully version-controlled. Hyper+R reloads; the config also reloads itself when a `.lua` file changes.
+- **Hammerspoon**: config lives in `hammerspoon/init.lua`, symlinked to `~/.hammerspoon` — it's Lua code, so it's fully version-controlled. It handles the `w`-layer window layouts; Hyper+R reloads, and the config also reloads itself when a `.lua` file changes.
 - **AppleScript**: keep sources as plain-text `.applescript` files in `scripts/` (not binary `.scpt`). Run and capture output with `osascript scripts/foo.applescript > result.txt`.
 - **Keyboard Maestro**: run `scripts/export-km-macros.sh` to export every macro group as a diffable `.kmmacros` XML file into `keyboard-maestro/` and auto-commit changes. Trigger it from a KM macro on a timer or a `launchd`/cron job to keep it current.
 
