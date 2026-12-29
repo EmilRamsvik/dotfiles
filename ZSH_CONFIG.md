@@ -134,7 +134,7 @@ Loads Oh-My-Zsh plugins:
 - `git` - Git integration
 - `docker`, `docker-compose` - Docker completion
 - `python`, `pip` - Python tools
-- `nvm` (lazy), `node`, `npm` - Node.js tools
+- `node`, `npm` - Node.js tools
 - `terraform` - Terraform completion
 - `fzf` - Ctrl+R fuzzy history, Ctrl+T file picker, Alt+C fuzzy cd
 - `zoxide` - Smart directory navigation (`z <dir>`)

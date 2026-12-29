@@ -13,7 +13,7 @@ getting Keyboard Maestro / Hammerspoon / AppleScript automations under version c
 > - **#9** Hyper = hold right ⌘ (tap = right ⌘); app-specific right-⌘ rules still win in
 >   Spotify/Chrome/VS Code.
 > - **#10** window management moved to a `w` simlayer; the duplicate `m` binding on the
->   tab layer (maximize vs `)`) is resolved.
+>   tab layer (maximize vs `)`) is resolved. Hammerspoon now handles the window actions.
 > - Extra fix found during implementation: the ⇧-selection rules (`!Sa`, `!Ss`, …) were
 >   listed *after* the `##`-rules on the same keys, so caps+⇧+a/s never fired (the
 >   optional-any rules matched first). Selection rules now come first.
@@ -29,8 +29,9 @@ Each phase was designed so it can be reviewed (and reverted) independently.
 | Layer | Trigger | Purpose |
 |---|---|---|
 | `caps-mode` | hold Caps Lock (tap = Esc) | vim-style navigation, selection, copy/paste, symbol insertion |
-| `tab-mode` | hold Tab (tap = Tab) | Rectangle window management, brackets, misc app macros |
+| `tab-mode` | hold Tab (tap = Tab) | brackets, code digraphs, misc app macros |
 | `q-mode` (simlayer) | hold `q` | App launcher via Keyboard Maestro `open:` macros |
+| `w-mode` (simlayer) | hold `w` | Hammerspoon window management |
 | Spotify rules | media keys | Spotify control via `osascript` |
 | `right_command` | app-specific | ⌘L in Spotify/Chrome, ⌘P in VS Code |
 | Quit guard | ⌘Q twice | prevents accidental quit |

@@ -21,19 +21,10 @@ fi
 # Programming Languages
 # ------------------------------------------------------------------------------
 
-# Python
-export PATH="/usr/local/opt/python@3.12/bin:$PATH"
-export PATH="$HOME/Library/Python/3.x/bin:$PATH"
-
 # Java
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 export JAVA_HOME="/opt/homebrew/opt/openjdk@17"
-
-# Node.js (NVM) — do NOT source nvm.sh here! The OMZ nvm plugin lazy-loads it
-# (see plugins.zsh); a manual source would defeat the lazy loading and add
-# ~500ms to every shell startup.
-export NVM_DIR="$HOME/.nvm"
 
 # Rust
 export PATH="$HOME/.cargo/bin:$PATH"

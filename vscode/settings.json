@@ -430,16 +430,56 @@
     "/Users/emilramsvik/Documents/dev/qp-mlops/infrastructure/cloud-environment.json": "cloud-environment.parameters.json"
   },
   "github.copilot.enable": {
-    "*": false,
-    "plaintext": true,
-    "markdown": true,
-    "scminput": false,
+    "*": true,
     "yaml": true,
-    "python": true
+    "plaintext": false,
+    "markdown": true
   },
-  "python.defaultInterpreterPath": "/Users/emilramsvik/Documents/notebooks/venv",
+  "[yaml]": {
+    "editor.defaultFormatter": "ms-toolsai.vscode-ai"
+  },
   "workbench.editor.empty.hint": "hidden",
-  "git.openRepositoryInParentFolders": "never",
-  "editor.minimap.enabled": false,
-  "editor.inlineSuggest.suppressSuggestions": true,
+  "jupyter.jupyterLaunchTimeout": 600000,
+  "synapse.localWorkFolderPath": "/Users/emil.ramsvik/Documents/dev/grunrenteagenten-metrics",
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "terminal.integrated.tabs.defaultIcon": "error",
+  "diffEditor.codeLens": true,
+  "python.analysis.typeCheckingMode": "standard",
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml"
+  ],
+  "chat.tools.terminal.autoApprove": {
+    "/^python -m py_compile Emil/Konsernrelasjoner\\.py$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^python3 -c \"import pyspark,networkx;print\\(pyspark\\.__version__\\)\"$/": true,
+    ".venv/bin/python": true,
+    "gh": true,
+    "cp": true,
+    "rm": true,
+    "/^/Users/Emil\\.Ramsvik/Documents/dev/VarigeSkatterisikoer_AvstemmingKonsernbidrag/\\.venv/bin/python$/": true
+  },
+  "update.showReleaseNotes": false,
+  "chat.tools.urls.autoApprove": {
+    "https://code.visualstudio.com": true,
+    "https://github.com/microsoft/vscode/wiki/*": true,
+    "https://learn.microsoft.com/en-us/azure/databricks/delta/selective-overwrite": {
+      "approveRequest": false,
+      "approveResponse": true
+    },
+    "https://docs.databricks.com": {
+      "approveRequest": false,
+      "approveResponse": true
+    }
+  },
+  "explorer.confirmDragAndDrop": false,
+  "explorer.confirmDelete": false,
+  "dictation.experimental.llmCleanupModel": "gpt-5.6-luna",
+  "chat.viewSessions.orientation": "stacked",
 }

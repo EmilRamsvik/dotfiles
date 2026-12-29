@@ -23,7 +23,7 @@ alias p="cd ~/Documents/projects"
 alias emil="cd ~/Dropbox/Emil"
 alias dl="cd ~/Downloads"
 alias dt="cd ~/Desktop"
-alias dot="cd ~/dotfiles"
+alias dot='cd "$DOTFILES"'
 alias h="cd ~/"
 
 # Quick-jump to frequent directories — keep autojump's `j` muscle memory,

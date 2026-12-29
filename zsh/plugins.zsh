@@ -12,11 +12,6 @@
 # Plugin settings that must exist before the plugins load
 # ------------------------------------------------------------------------------
 
-# Lazy-load nvm: defers sourcing nvm.sh (~500ms+) until nvm/node/npm/npx is
-# first used. NOTE: requires that no manual `source nvm.sh` block exists
-# elsewhere, or the lazy loading silently does nothing.
-zstyle ':omz:plugins:nvm' lazy yes
-
 # Extra completion definitions (zsh-users/zsh-completions) must be on fpath
 # before OMZ runs compinit.
 if [ -d "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-completions/src" ]; then
@@ -46,8 +41,7 @@ plugins=(
   python
   pip
 
-  # Node.js — lazy-loaded via the zstyle above
-  nvm
+  # Node.js
   node
   npm
 

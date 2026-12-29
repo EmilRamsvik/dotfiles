@@ -39,3 +39,10 @@ oh-my-zsh-install.sh
 
 # Karabiner compiled output and automatic backups (karabiner.edn is the source of truth)
 Karabiner/karabiner/
+
+# Clojure LSP / clj-kondo caches (created when editing karabiner.edn)
+.clj-kondo/
+.lsp/
+
+# Homebrew bundle lockfile
+Brewfile.lock.json

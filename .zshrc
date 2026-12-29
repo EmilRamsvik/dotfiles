@@ -5,7 +5,9 @@
 # Location: ~/.zshrc
 # ============================================================================
 
-DOTFILES_ZSH="${HOME}/dotfiles/zsh"
+# Repo root, resolved through the ~/.zshrc symlink so the clone can live anywhere
+export DOTFILES="${${(%):-%x}:A:h}"
+DOTFILES_ZSH="${DOTFILES}/zsh"
 
 # ------------------------------------------------------------------------------
 # Pre-Oh-My-Zsh setup

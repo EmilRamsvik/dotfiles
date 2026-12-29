@@ -1,62 +1,64 @@
 # Dotfiles
 
-Personal configuration files for macOS/Linux development environment.
-
-## Prerequisites
-
-Before running the setup script, ensure you have:
-
-- **macOS** (tested on recent versions) or **Linux**
-- **Zsh** installed (usually pre-installed on macOS)
-- **Git** installed
-- **curl** installed (usually pre-installed)
-- **Internet connection** for downloading packages and tools
-- **Administrator access** (for Homebrew installation)
+Personal configuration files for my macOS development environment.
 
 ## Installation
 
-1. Navigate to your home directory:
-   ```bash
-   cd ~
-   ```
+On a fresh Mac, run:
 
-2. Clone this repository:
-   ```bash
-   git clone https://github.com/EmilRamsvik/dotfiles.git
-   ```
+```bash
+zsh -c "$(curl -fsSL https://raw.githubusercontent.com/EmilRamsvik/dotfiles/master/bootstrap.sh)"
+```
 
-3. Navigate to the dotfiles directory:
-   ```bash
-   cd dotfiles
-   ```
+This installs the Xcode Command Line Tools (for `git`) if needed, clones the
+repo into `~/dotfiles` (override with `DOTFILES_DIR=...`) and runs `./setup.sh`.
+You'll be asked for your password once, by the Homebrew installer.
 
-4. Run the setup script:
-   ```bash
-   ./setup.sh
-   ```
+Already have a clone? Just run `./setup.sh` from it — the repo can live anywhere.
 
-## What Gets Installed
+## Usage
 
-The setup script will:
+```bash
+./setup.sh              # run every step, then doctor
+./setup.sh links        # run only some steps, e.g. after adding a new config file
+./setup.sh brew shell
+./setup.sh doctor       # check what's missing or broken, without changing anything
+./setup.sh help
+```
 
-- ✅ Install **Homebrew** (if not already installed)
-- ✅ Install packages from **Brewfile** (including Karabiner-Elements, Goku, etc.)
-- ✅ Install **Oh-My-Zsh** for enhanced shell experience
-- ✅ Install **Zinit** plugin manager for Zsh
-- ✅ Create symbolic links for:
-  - `.zshrc` - Zsh configuration
-  - `.gitconfig` - Git configuration
-  - `karabiner.edn` - Karabiner-Elements keyboard mappings
-  - `hammerspoon/` - Hammerspoon configuration (`~/.hammerspoon`)
-  - Zed editor settings and keymaps
-  - VS Code settings (`~/Library/Application Support/Code/User/settings.json`)
-- ✅ Apply macOS defaults via `scripts/macos-defaults.sh` (hold-to-repeat in VS Code, needed for Vim mode)
-- ✅ Create project folder structure in `~/Documents`
-- ✅ Configure Karabiner-Elements using Goku (and start `goku` in watch mode via `brew services`, so edits to `karabiner.edn` apply on save)
+Every step is idempotent, so re-running is always safe. Nothing is
+prompted: if a file is in the way of a symlink, it's moved to
+`~/.dotfiles-backup/<timestamp>/` first.
+
+| Step | What it does |
+|---|---|
+| `brew` | Installs **Homebrew** (if missing) and anything missing from the **Brewfile**. It doesn't upgrade what's already installed — run `brew upgrade` for that |
+| `links` | Symlinks configs into place (list: `LINKS` at the top of `setup.sh`) |
+| `shell` | Installs **Oh-My-Zsh** and the custom plugins from `zsh/plugins.zsh` |
+| `macos` | Applies `scripts/macos-defaults.sh` (hold-to-repeat in VS Code, needed for Vim mode) |
+| `folders` | Creates the `~/Documents` folder structure (below) |
+| `karabiner` | Compiles `karabiner.edn` with Goku and starts `goku` as a `brew services` watcher, so edits apply on save |
+| `doctor` | Reports missing/broken links, plugins, Brewfile packages and the goku service; exits non-zero if anything is wrong |
+
+Symlinked configs:
+
+| Repo | Target |
+|---|---|
+| `.zshrc` | `~/.zshrc` |
+| `gitconfig` | `~/.gitconfig` |
+| `Karabiner/karabiner.edn` | `~/.config/karabiner.edn` |
+| `hammerspoon/` | `~/.hammerspoon` |
+| `starship.toml` | `~/.config/starship.toml` |
+| `ghostty/config`, `ghostty/themes/` | `~/.config/ghostty/` |
+| `zed/settings.json`, `zed/keymap.json` | `~/.config/zed/` |
+| `vscode/settings.json` | `~/Library/Application Support/Code/User/settings.json` |
+
+To add a new config, put it in the repo, add a line to `LINKS` in `setup.sh`
+and run `./setup.sh links`.
 
 ## Directory Structure
 
-After installation, the following directories will be created:
+The `folders` step creates:
 
 ```
 ~/Documents/
@@ -68,7 +70,9 @@ After installation, the following directories will be created:
 
 ## Configuration Files
 
-- **`.zshrc`** - Zsh shell configuration
+- **`bootstrap.sh`** - Fresh-Mac entry point: clones the repo and runs `setup.sh`
+- **`setup.sh`** - Idempotent setup steps and `doctor` (see [Usage](#usage))
+- **`.zshrc`** - Zsh shell configuration (loads the modules in `zsh/`, see `ZSH_CONFIG.md`)
 - **`gitconfig`** - Git global configuration
 - **`Brewfile`** - Homebrew packages list
 - **`Karabiner/karabiner.edn`** - Keyboard mappings (source of truth; compiled by Goku)
@@ -76,6 +80,7 @@ After installation, the following directories will be created:
 - **`keyboard-maestro/`** - Exported Keyboard Maestro macros (see `scripts/export-km-macros.sh`)
 - **`scripts/`** - Helper scripts and plain-text AppleScript sources
 - **`scripts/macos-defaults.sh`** - macOS `defaults write` settings (safe to re-run)
+- **`starship.toml`**, **`ghostty/`** - Prompt and terminal configuration
 - **`zed/`** - Zed editor configuration
 - **`vscode/settings.json`** - VS Code settings (symlinked into VS Code's user directory)
 
@@ -104,7 +109,9 @@ Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlay
 
 ## Troubleshooting
 
-### Setup script fails immediately
+Start with `./setup.sh doctor` — it lists everything that's missing or broken.
+
+### Setup script fails
 
 **Issue**: Script exits with error about undefined variables or command failures
 
@@ -112,6 +119,10 @@ Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlay
 - Missing required commands (ensure curl, git are installed)
 - Network connectivity issues
 - Permission problems
+
+Once fixed, re-run just the failed step (e.g. `./setup.sh shell`) — everything
+is idempotent. A failing Brewfile entry doesn't stop the rest of the setup; it's
+reported as a warning, and `doctor` flags it until `./setup.sh brew` succeeds.
 
 ### Homebrew installation fails
 
@@ -126,23 +137,23 @@ Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlay
   ```
 - Run the setup script again
 
-### Symbolic links already exist
+### Where did my old config file go?
 
-**Issue**: Warning messages about existing configuration files
+**Issue**: `links` printed `Backed up ~/.gitconfig → ~/.dotfiles-backup/...`
 
-**Solution**:
-- The script will prompt you to replace existing files
-- Choose 'y' to replace or 'n' to keep existing files
-- For `.gitconfig`, manual confirmation is required to avoid overwriting personal settings
+**Solution**: Any existing file, directory or foreign symlink in the way of a
+link is moved to `~/.dotfiles-backup/<timestamp>/` (same relative path as under
+`~`). Copy anything you want to keep into the repo version, then delete the
+backup folder.
 
 ### Oh-My-Zsh conflicts
 
 **Issue**: Oh-My-Zsh installation interferes with existing setup
 
 **Solution**:
-- The script uses `--unattended` flag to prevent shell switching
-- Your custom `.zshrc` will be symlinked after Oh-My-Zsh installation
-- To manually reinstall: `rm -rf ~/.oh-my-zsh` and run setup again
+- The installer runs `--unattended` with `KEEP_ZSHRC=yes`, so it neither
+  switches your shell nor replaces the symlinked `~/.zshrc`
+- To reinstall: `rm -rf ~/.oh-my-zsh` and run `./setup.sh shell`
 
 ### Karabiner-Elements not working
 
@@ -150,8 +161,11 @@ Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlay
 
 **Solution**:
 1. Ensure Karabiner-Elements is installed: `brew list karabiner-elements`
-2. Grant necessary permissions in System Settings → Privacy & Security
-3. Run Goku manually: `goku`
+2. Open Karabiner-Elements once and grant the permissions it asks for in
+   System Settings → Privacy & Security. Goku needs the config file the app
+   creates on first launch, so on a fresh Mac the `karabiner` step is skipped
+   until then.
+3. Run `./setup.sh karabiner` (compiles with goku and starts the watch service)
 4. Check the goku watch service is running: `brew services list | grep goku`
 5. Check Karabiner-Elements app for any error messages
 
@@ -207,8 +221,8 @@ Keyboard ("Key repeat rate" and "Delay until repeat").
 
 **Solution**:
 - Verify the symlink: `ls -la "$HOME/Library/Application Support/Code/User/settings.json"`
-- `setup.sh` *prompts* before replacing existing VS Code settings — if you
-  answered "n", re-run it and answer "y" (back up your current settings first)
+- If it's missing, run `./setup.sh links` (previous settings are moved to
+  `~/.dotfiles-backup/`)
 - Restart VS Code
 
 ### Path issues after installation
@@ -216,7 +230,8 @@ Keyboard ("Key repeat rate" and "Delay until repeat").
 **Issue**: Commands like `brew` not found after installation
 
 **Solution**:
-- Restart your terminal or run: `source ~/.zprofile`
+- Restart your terminal or run: `exec zsh` (`zsh/environment.zsh` puts
+  Homebrew on PATH)
 - Check that Homebrew is in your PATH: `echo $PATH`
 - For Apple Silicon Macs, ensure `/opt/homebrew/bin` is in PATH
 - For Intel Macs, ensure `/usr/local/bin` is in PATH
@@ -226,8 +241,8 @@ Keyboard ("Key repeat rate" and "Delay until repeat").
 To update your dotfiles:
 
 ```bash
-cd ~/dotfiles
-git pull origin main
+dot          # alias: cd to the dotfiles repo
+git pull
 ./setup.sh
 ```
 
@@ -241,17 +256,19 @@ git pull origin main
 
 ## Uninstalling
 
-To remove symbolic links:
+To remove the symbolic links:
 
 ```bash
-rm ~/.zshrc
-rm ~/.gitconfig
-rm ~/.config/karabiner.edn
-rm -rf ~/.config/zed
+rm ~/.zshrc ~/.gitconfig ~/.hammerspoon
+rm ~/.config/karabiner.edn ~/.config/starship.toml
+rm ~/.config/ghostty/config ~/.config/ghostty/themes
+rm ~/.config/zed/settings.json ~/.config/zed/keymap.json
 rm "$HOME/Library/Application Support/Code/User/settings.json"
+brew services stop goku
 ```
 
-Note: This does not uninstall Homebrew or installed packages.
+Originals replaced during setup are in `~/.dotfiles-backup/` if you want them
+back. This does not uninstall Homebrew or installed packages.
 
 ## Contributing
 
