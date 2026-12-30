@@ -91,15 +91,17 @@ Defined in `Karabiner/karabiner.edn`, compiled with [Goku](https://github.com/yq
 | Layer | Trigger | Purpose |
 |---|---|---|
 | Caps layer | hold Caps Lock (tap = Esc) | vim-style navigation, selection, editing; `0`/`e` = line start/end, `g`/`⇧g` = document top/bottom, `t`/`⇧t` = next/prev tab, `u`/`r` = undo/redo |
-| Tab layer | hold Tab (tap = Tab) | symbols (`h l j k n m` = `[ ] { } ( )`), code digraphs (`y u p` = `->` `=>` `!=`) and Keyboard Maestro macros |
+| Tab layer | hold Tab (tap = Tab) | symbols (`h l j k n m` = `[ ] { } ( )`) and code digraphs (`y u p` = `->` `=>` `!=`) |
 | `w`-layer | hold `w` + key | Hammerspoon window management (`h/l` move one half-screen slot across displays, `j/k` bottom/top half, `m` maximize, `u/i/o` thirds, `y/p` two-thirds, `c` center) |
-| `q`-layer | hold `q` + key | app launcher via `open -a` |
+| `q`-layer | hold `q` + key | app launcher via `open -a`: `k` Chrome, `j` VS Code, `l` Ghostty, `f` Finder, `s` Spotify, `n` Obsidian, `m` Messages, `e` Claude, `w` Slack, `o` Outlook, `i` Teams, `t` Todoist |
 | `f`-layer | hold `f` + key | right-hand numpad (`u i o`/`j k l`/`m , .` = 7-9/4-6/1-3, `n` = 0, `h` = decimal comma) |
 | `.`-layer | hold `.` + key | dev symbols awkward on the Norwegian layout (`j k l` = `/ \ \|`, `u i` = `< >`, `h o p` = `! = ?`, `m` = `$`, `y n` = `` ` `` `~`) |
 | `x`-layer | hold `x` + key | system: volume (`j/k/m`), brightness (`h/l`), screenshots (`o/p/i`), lock screen (`u`), dark-mode toggle (`d`) |
-| Hyper | hold right ⌘ (tap = right ⌘) | ⌘⌃⌥⇧ — private hotkey namespace for Hammerspoon/Keyboard Maestro |
+| Hyper | hold right ⌘ (tap = right ⌘) | ⌘⌃⌥⇧ — private hotkey namespace for Hammerspoon/Keyboard Maestro. A tap is app-specific in Chrome (⌘L, address bar), Spotify (⌘L, search) and VS Code (⌘P, quick open) |
+| Media keys | play/next/prev | handled by macOS (whatever is playing). Spotify extras: fn+play = shuffle, fn+next = repeat, ⇧+volume = Spotify volume |
+| Quit guard | ⌘Q | press twice to quit an app |
 
-Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlayers"). If holding-a-letter ever misfires while typing fast, lower `:simlayer-threshold` (milliseconds) at the top level of `karabiner.edn`.
+Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlayers"): they fire when the second key goes down within `:simlayer-threshold` (150 ms) while the letter is still held. If layers fire by accident while typing, lower it; if they're hard to trigger, raise it.
 
 ## Automation under version control
 

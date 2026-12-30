@@ -1,14 +1,12 @@
  {
   :templates {
-             :alfred "osascript -e 'tell application id \"com.runningwithcrayons.Alfred\" to run trigger \"%s\" in workflow \"%s\" with argument \"%s\"'"
-             :km "osascript -e 'tell application \"Keyboard Maestro Engine\" to do script \"%s\"'"
-             :open "open \"%s\""
              :app "open -a \"%s\""
              }
 
   ; max ms between trigger key and second key for a simlayer to fire.
-  ; 250 is goku's default; lower it (e.g. 200) if layers misfire while typing fast.
-  :simlayer-threshold 250
+  ; Lowered from goku's default (250) so fast typing (wh, fo, xml, self.name)
+  ; doesn't trigger layers by accident; raise it if layers get hard to hit.
+  :simlayer-threshold 150
 
   :layers {
            :caps-mode {:key :caps_lock :alone {:key :escape}} ; hold caps = text layer, tap caps = escape
@@ -29,11 +27,7 @@
 
   :main
 
-  [{:des "main profile"
-    :rules [;; [:left_command  :left_command nil  {:alone :!Cd}]
-            ;; [{:key :spacebar :modi :left_shift} [:spacebar :0 :spacebar]]
-            ]}
-   {:des "capslock layer"
+  [{:des "capslock layer"
     :rules [; hold caps = navigation, selection, and editing; tap caps = escape
             :caps-mode
 
@@ -49,9 +43,7 @@
             [:!Sv [:!CSleft_arrow :!CSright_arrow]] ; select entire line
             [:!Sa :!CSup_arrow] ; select to top of document
             [:!Ss :!CSdown_arrow] ; select to end of document
-            [:!Sg :!Cdown_arrow] ; bottom of document (vim G)
             [:!Sd [:!CSleft_arrow :delete_or_backspace]] ; delete to start of line
-            [:!St :!TStab] ; previous tab (ctrl+shift+tab)
 
             ; NAVIGATION
             ; Tier 1: character/line movement (## = extra modifiers pass through)
@@ -69,7 +61,9 @@
             [:##e :!Cright_arrow] ; end of line
             [:##0 :!Cleft_arrow] ; start of line (vim 0)
             [:g :!Cup_arrow] ; top of document (vim gg)
+            [:!Sg :!Cdown_arrow] ; bottom of document (vim G)
             [:t :!Ttab] ; next tab (ctrl+tab)
+            [:!St :!TStab] ; previous tab (ctrl+shift+tab)
 
             ; EDITING
             [:##spacebar :return_or_enter] ; space is enter
@@ -81,7 +75,7 @@
             [:##r :!CSz] ; redo
             [:##y :!Cc] ; copy
             [:##o :!Cv] ; paste
-            [:##p :!CSv] ; paste from clipboard history
+            [:##p :!CSv] ; ⌘⇧V: paste as plain text (Chrome, Slack); Markdown preview in VS Code
 
             ; NUMBERS 1-9 ARE SHIFT + NUMBER (0 is start of line, see above)
             [:1 :!S1]
@@ -95,7 +89,7 @@
             [:9 :!S9]
             ]}
    {:des "tab layer"
-    :rules [; hold tab = symbols and Keyboard Maestro macros; tap tab = tab
+    :rules [; hold tab = symbols and code digraphs; tap tab = tab
             :tab-mode
             ; SYMBOL CLUSTER (Norwegian layout: ⌥8=[ ⌥9=] ⇧⌥8={ ⇧⌥9=} ⇧8=( ⇧9=))
             [:h :!O8] ; [
@@ -104,10 +98,6 @@
             [:k :!SO9] ; }
             [:n :!S8] ; (
             [:m :!S9] ; )
-
-            ; KEYBOARD MAESTRO MACROS (via their KM hotkeys)
-            [:i :!OSCr] ; add clipboard to inbox note
-            [:o :!OSCt] ; run tomatobar
 
             ; CODE DIGRAPHS (typed as two-key sequences; Norwegian layout:
             ; - is the :slash key, > is shift+<>-key — see dot-layer note on :non_us_backslash)
@@ -133,16 +123,18 @@
    {:des "qkey (apps)"
     :rules [; hold q + key = open app directly (no Keyboard Maestro dependency)
             :q-mode
-            [:k [:app "Helium"]]
+            [:k [:app "Google Chrome"]]
             [:j [:app "Visual Studio Code"]]
             [:l [:app "Ghostty"]]
             [:f [:app "Finder"]]
             [:s [:app "Spotify"]]
             [:n [:app "Obsidian"]]
-            [:r [:app "ChatGPT"]]
             [:m [:app "Messages"]]
             [:e [:app "Claude"]]
             [:w [:app "Slack"]]
+            [:o [:app "Microsoft Outlook"]]
+            [:i [:app "Microsoft Teams"]]
+            [:t [:app "Todoist"]]
             ]}
    {:des "fkey (numpad)"
     :rules [; hold f + right hand = numpad, laid out like the real thing
@@ -198,28 +190,23 @@
             [:d "osascript -e 'tell application \"System Events\" to tell appearance preferences to set dark mode to not dark mode'"] ; toggle dark mode
             ]}
    {:des "Spotify controls"
-    :rules [; Media controls for Spotify
-            [:##play_or_pause "osascript -e 'tell application \"Spotify\" to playpause'"]
-            [:##fast_forward "osascript -e 'tell application \"Spotify\" to next track'"]
-            [:##rewind "osascript -e 'tell application \"Spotify\" to previous track'"]
-
-            ; Additional Spotify controls with fn + media keys
+    :rules [; Plain media keys are left to macOS, which sends them to whatever is
+            ; playing (Spotify, a video in Chrome, a Teams call). These extras
+            ; always target Spotify:
             [:!Fplay_or_pause "osascript -e 'tell application \"Spotify\" to set shuffling to not shuffling'"] ; fn + play = toggle shuffle
             [:!Ffast_forward "osascript -e 'tell application \"Spotify\" to set repeating to not repeating'"] ; fn + next = toggle repeat
-
-            ; Volume controls for Spotify
             [:!Svolume_increment "osascript -e 'tell application \"Spotify\" to set sound volume to (sound volume + 10)'"] ; shift + vol up
             [:!Svolume_decrement "osascript -e 'tell application \"Spotify\" to set sound volume to (sound volume - 10)'"] ; shift + vol down
             ]}
-   {:des "right command key" ; right command key for app specific commands
-    :rules [
-            [:right_command :!Cl :spotify]
-            [:right_command :!Cl :chrome]
-            [:right_command :!Cp :vscode]
+   {:des "right command key"
+    :rules [; tap right command = app-specific action; hold = hyper, as everywhere else
+            [:right_command :!QWEright_shift :spotify {:alone :!Cl}] ; search
+            [:right_command :!QWEright_shift :chrome {:alone :!Cl}] ; address bar
+            [:right_command :!QWEright_shift :vscode {:alone :!Cp}] ; quick open
             ]}
    {:des "hyper key"
     :rules [; hold right command = hyper (⌘⌃⌥⇧), tap = right command.
-            ; The app-specific rules above win in Spotify/Chrome/VS Code.
+            ; In Spotify/Chrome/VS Code a tap runs the app action above instead.
             ; Hyper is a conflict-free hotkey namespace for Hammerspoon and
             ; Keyboard Maestro bindings (see hammerspoon/init.lua).
             [:right_command :!QWEright_shift nil {:alone :right_command}]
@@ -246,5 +233,5 @@
 ;; W  | right_control
 ;; E  | right_option
 ;; R  | right_shift
-;; !! | mandatory command + control + optional + shift (hyper)
+;; !! | mandatory command + control + option + shift (hyper)
 ;; ## | optional any
