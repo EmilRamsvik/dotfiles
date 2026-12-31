@@ -28,6 +28,7 @@ LINKS=(
   zed/settings.json        "${HOME}/.config/zed/settings.json"
   zed/keymap.json          "${HOME}/.config/zed/keymap.json"
   vscode/settings.json     "${HOME}/Library/Application Support/Code/User/settings.json"
+  scripts/obsidian-capture.py  "${HOME}/.local/bin/obsidian-capture"
 )
 
 # Oh-My-Zsh custom plugins referenced in zsh/plugins.zsh

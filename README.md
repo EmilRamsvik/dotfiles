@@ -52,6 +52,7 @@ Symlinked configs:
 | `ghostty/config`, `ghostty/themes/` | `~/.config/ghostty/` |
 | `zed/settings.json`, `zed/keymap.json` | `~/.config/zed/` |
 | `vscode/settings.json` | `~/Library/Application Support/Code/User/settings.json` |
+| `scripts/obsidian-capture.py` | `~/.local/bin/obsidian-capture` |
 
 To add a new config, put it in the repo, add a line to `LINKS` in `setup.sh`
 and run `./setup.sh links`.
@@ -91,7 +92,7 @@ Defined in `Karabiner/karabiner.edn`, compiled with [Goku](https://github.com/yq
 | Layer | Trigger | Purpose |
 |---|---|---|
 | Caps layer | hold Caps Lock (tap = Esc) | vim-style navigation, selection, editing; `0`/`e` = line start/end, `g`/`⇧g` = document top/bottom, `t`/`⇧t` = next/prev tab, `u`/`r` = undo/redo |
-| Tab layer | hold Tab (tap = Tab) | symbols (`h l j k n m` = `[ ] { } ( )`) and code digraphs (`y u p` = `->` `=>` `!=`) |
+| Tab layer | hold Tab (tap = Tab) | symbols (`h l j k n m` = `[ ] { } ( )`) and code digraphs (`y u p` = `->` `=>` `!=`); `i` = save to Obsidian inbox, `⇧i` = save clipboard there |
 | `w`-layer | hold `w` + key | Hammerspoon window management (`h/l` move one half-screen slot across displays, `j/k` bottom/top half, `m` maximize, `u/i/o` thirds, `y/p` two-thirds, `c` center) |
 | `q`-layer | hold `q` + key | app launcher via `open -a`: `k` Chrome, `j` VS Code, `l` Ghostty, `f` Finder, `s` Spotify, `n` Obsidian, `m` Messages, `e` Claude, `w` Slack, `o` Outlook, `i` Teams, `t` Todoist |
 | `f`-layer | hold `f` + key | right-hand numpad (`u i o`/`j k l`/`m , .` = 7-9/4-6/1-3, `n` = 0, `h` = decimal comma) |
@@ -102,6 +103,36 @@ Defined in `Karabiner/karabiner.edn`, compiled with [Goku](https://github.com/yq
 | Quit guard | ⌘Q | press twice to quit an app |
 
 Note: `q`-, `w`-, `f`-, `.`- and `x`-layers are simultaneous-key layers ("simlayers"): they fire when the second key goes down within `:simlayer-threshold` (150 ms) while the letter is still held. If layers fire by accident while typing, lower it; if they're hard to trigger, raise it.
+
+## Saving to the Obsidian inbox
+
+Hold `tab` and press `i` to append a timestamped entry to your inbox note:
+
+| Situation | What's saved |
+|---|---|
+| Text selected | The text. In Chrome also the page title and link |
+| Chrome in front, nothing selected | Page title and link, without tracking parameters |
+| Anything else | The clipboard |
+
+`tab`+`⇧`+`i` always saves the clipboard, e.g. a link you've copied in Chrome.
+A notification shows what was saved. The work is done by
+`scripts/obsidian-capture.py`; Obsidian doesn't need to be running.
+
+One-time setup:
+
+1. Link the script: `./setup.sh links`
+2. Point it at your inbox note (the note must exist; the path stays out of git):
+   ```bash
+   echo "$HOME/path/to/vault/Inbox.md" > ~/.config/obsidian-inbox
+   ```
+3. In Alfred (needs the Powerpack), go to Workflows → `+` → Blank Workflow and add:
+   - **Triggers → Hotkey**: click the hotkey field and press `tab`+`i` (it shows
+     as ⌃⌥⇧⌘S). Set *Argument* to **Selection in macOS**.
+   - **Actions → Run Script**, connected to the hotkey: language `/bin/zsh`,
+     **with input as argv**, script `"$HOME/.local/bin/obsidian-capture" "$1"`
+4. Press `tab`+`i` in Chrome and allow Alfred to control Chrome when macOS asks.
+   Notifications come from **Script Editor**; if none appear, allow them in System
+   Settings → Notifications.
 
 ## Automation under version control
 
@@ -266,6 +297,7 @@ rm ~/.config/karabiner.edn ~/.config/starship.toml
 rm ~/.config/ghostty/config ~/.config/ghostty/themes
 rm ~/.config/zed/settings.json ~/.config/zed/keymap.json
 rm "$HOME/Library/Application Support/Code/User/settings.json"
+rm ~/.local/bin/obsidian-capture
 brew services stop goku
 ```
 

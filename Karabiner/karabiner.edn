@@ -89,7 +89,7 @@
             [:9 :!S9]
             ]}
    {:des "tab layer"
-    :rules [; hold tab = symbols and code digraphs; tap tab = tab
+    :rules [; hold tab = symbols, code digraphs and Obsidian capture; tap tab = tab
             :tab-mode
             ; SYMBOL CLUSTER (Norwegian layout: ⌥8=[ ⌥9=] ⇧⌥8={ ⇧⌥9=} ⇧8=( ⇧9=))
             [:h :!O8] ; [
@@ -104,6 +104,10 @@
             [:y [:slash :!Snon_us_backslash]] ; ->
             [:u [:!S0 :!Snon_us_backslash]] ; =>
             [:p [:!S1 :!S0]] ; !=
+
+            ; OBSIDIAN INBOX (scripts/obsidian-capture.py)
+            [:i :!!s] ; save selection / Chrome page / clipboard (hyper+s: Alfred hotkey, which grabs the selection)
+            [:!SSi "\"$HOME/.local/bin/obsidian-capture\" --clipboard"] ; always save the clipboard (either shift)
             ]}
    {:des "wkey (windows)"
     :rules [; hold w + key = Hammerspoon window management
